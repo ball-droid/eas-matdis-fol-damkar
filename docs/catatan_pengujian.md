@@ -16,7 +16,7 @@ Tanggal pengujian: 27 Desember 2026.
 | pytest | 9.2.0 | `pip show pytest` |
 | python-docx | 1.2.0 (pembuatan laporan) | `pip show python-docx` |
 | python-pptx | 1.0.2 (pembuatan presentasi) | `pip show python-pptx` |
-| Browser | Chromium/Edge melalui browser harness (viewport 1280 x 1500) | - |
+| Browser | Chromium/Edge melalui browser harness (viewport 1280 x 1700) | - |
 
 Keluaran aktual verifikasi versi:
 
