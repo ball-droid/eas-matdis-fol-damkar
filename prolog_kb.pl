@@ -1,5 +1,5 @@
 % =====================================================================
-% KNOWLEDGE BASE (KB) PROLOG — SISTEM INFERENSI KEBIJAKAN FOL
+% KNOWLEDGE BASE (KB) PROLOG - SISTEM INFERENSI KEBIJAKAN FOL
 % Tugas Besar EAS Matematika Diskrit
 %
 % Topik:
@@ -11,7 +11,7 @@
 %   2. Modul 7 (Tugas A): 10 facts relasional/terstruktur.
 %   3. Brief EAS: 8 rules inferensi (R1-R8).
 %
-% Catatan penting:
+% Catatan:
 %   - File ini HANYA berisi facts dan rules (tidak ada kode Python).
 %   - Dimuat oleh aplikasi melalui `prolog.consult('prolog_kb.pl')`.
 %   - Seluruh variabel (huruf kapital) pada body rule berkuantor
@@ -35,7 +35,7 @@
 
 
 % ---------------------------------------------------------------------
-% BAGIAN 1 — FACTS TOPOLOGI RUTE (kode ETS, F1-F15)
+% BAGIAN 1 - FACTS TOPOLOGI RUTE (kode ETS, F1-F15)
 % ---------------------------------------------------------------------
 
 % F1-F3: daftar ruas jalan yang dikenal KB.
@@ -70,7 +70,7 @@ tidak_dapat_dilalui(e14).
 
 
 % ---------------------------------------------------------------------
-% BAGIAN 2 — FACTS RELASIONAL DAN TERSTRUKTUR (Modul 7, F16-F25)
+% BAGIAN 2 - FACTS RELASIONAL DAN TERSTRUKTUR (Modul 7, F16-F25)
 % ---------------------------------------------------------------------
 
 % F16 (Manusia): kerumunan warga di Jl. Barito, area Relokasi Pasar Johar.
@@ -107,24 +107,24 @@ ruang_manuver(armada_damkar, relokasi_pasar_johar, kondisi(terbatas)).
 
 
 % ---------------------------------------------------------------------
-% BAGIAN 3 — RULES INFERENSI (R1-R8)
+% BAGIAN 3 - RULES INFERENSI (R1-R8)
 % ---------------------------------------------------------------------
 
-% R1 — Akses ruas terhambat.
+% R1 - Akses ruas terhambat.
 % Prolog: akses_terhambat(E) :- ruas_jalan(E), dipadati_kerumunan(E).
 % FOL   : forall E (ruas_jalan(E) ^ dipadati_kerumunan(E) -> akses_terhambat(E))
 akses_terhambat(E) :-
     ruas_jalan(E),
     dipadati_kerumunan(E).
 
-% R2 — Ruas terhambat yang tidak dapat dilalui dinyatakan ditutup.
+% R2 - Ruas terhambat yang tidak dapat dilalui dinyatakan ditutup.
 % Prolog: ruas_ditutup(E) :- akses_terhambat(E), tidak_dapat_dilalui(E).
 % FOL   : forall E (akses_terhambat(E) ^ tidak_dapat_dilalui(E) -> ruas_ditutup(E))
 ruas_ditutup(E) :-
     akses_terhambat(E),
     tidak_dapat_dilalui(E).
 
-% R3 — Rute yang melewati ruas tertutup membutuhkan rute alternatif.
+% R3 - Rute yang melewati ruas tertutup membutuhkan rute alternatif.
 % Prolog: butuh_rute_alternatif(R) :- rute(R), melewati(R, E), ruas_ditutup(E).
 % FOL   : forall R forall E ((rute(R) ^ melewati(R, E) ^ ruas_ditutup(E))
 %                                -> butuh_rute_alternatif(R))
@@ -133,7 +133,7 @@ butuh_rute_alternatif(R) :-
     melewati(R, E),
     ruas_ditutup(E).
 
-% R4 — Hubungkan kebutuhan alternatif dengan rute kandidat alternatif.
+% R4 - Hubungkan kebutuhan alternatif dengan rute kandidat alternatif.
 % Prolog: rute_kandidat_alternatif(A) :- butuh_rute_alternatif(R), alternatif_dari(A, R).
 % FOL   : forall A forall R ((butuh_rute_alternatif(R) ^ alternatif_dari(A, R))
 %                                -> rute_kandidat_alternatif(A))
@@ -144,7 +144,7 @@ rute_kandidat_alternatif(A) :-
     butuh_rute_alternatif(R),
     alternatif_dari(A, R).
 
-% R5 — Akses area pasar tertutup berdasarkan tiga kondisi relasional.
+% R5 - Akses area pasar tertutup berdasarkan tiga kondisi relasional.
 % Prolog: akses_tertutup(X, Y) :- kerumunan_warga(X, Y),
 %                                   parkir_liar(X, menumpuk),
 %                                   akses_jalan(X, sempit).
@@ -155,7 +155,7 @@ akses_tertutup(X, Y) :-
     parkir_liar(X, menumpuk),
     akses_jalan(X, sempit).
 
-% R6 — Ruang manuver terbatas dan penguraian massa lama menghambat respons.
+% R6 - Ruang manuver terbatas dan penguraian massa lama menghambat respons.
 % Prolog: respons_terhambat(X, Y) :- ruang_manuver(X, Y, kondisi(terbatas)),
 %                                      penguraian_massa(Y, lama).
 % FOL   : forall X forall Y ((ruang_manuver(X, Y, kondisi(terbatas))
@@ -167,7 +167,7 @@ respons_terhambat(X, Y) :-
     ruang_manuver(X, Y, kondisi(terbatas)),
     penguraian_massa(Y, lama).
 
-% R7 — Navigasi statis dan rerouting tidak otomatis menimbulkan
+% R7 - Navigasi statis dan rerouting tidak otomatis menimbulkan
 %      kebutuhan rute dinamis.
 % Prolog: butuh_rute_dinamis(X, Y) :- navigasi(X, jenis(statis)),
 %                                       rerouting(X, Y, status(tidak_otomatis),
@@ -183,7 +183,7 @@ butuh_rute_dinamis(X, Y) :-
     navigasi(X, jenis(statis)),
     rerouting(X, Y, status(tidak_otomatis), jarak_meter(_)).
 
-% R8 — Dasar prioritas pembukaan koridor.
+% R8 - Dasar prioritas pembukaan koridor.
 % Prolog: prioritas_pembukaan_koridor(Y) :- akses_tertutup(relokasi_pasar_johar, Y),
 %                                              ruang_manuver(armada_damkar,
 %                                                relokasi_pasar_johar,

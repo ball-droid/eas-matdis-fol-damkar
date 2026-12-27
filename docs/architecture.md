@@ -34,11 +34,11 @@ tests/test_kb.py                pytest: 18 pengujian
 | `TIDAK VALID` | query benar secara sintaks tetapi `list(prolog.query(...))` kosong |
 | `ERROR` | `prolog.query(...)` melempar exception (sintaks salah, predikat tidak dikenal, dsb.) atau query kosong |
 
-Query proposisional (tanpa variabel) mengembalikan `[{}]` dan ditampilkan sebagai `(tanpa binding variabel - proposisi terbukti benar)`.
+Query proposisional (tanpa variabel) mengembalikan `[{}]` dan ditampilkan sebagai `(tanpa binding variabel - proposisi terbukti benar)`. Status ditampilkan sebagai teks biasa (`Status: VALID`, `Status: TIDAK VALID`, `Status: ERROR`) tanpa kotak berwarna.
 
 ## Penyimpanan hasil
 
-Hasil delapan query disimpan di `st.session_state["query_results"]` dengan kunci `Q1` sampai `Q8`. Hasil query kustom disimpan di `st.session_state["custom_result"]`. Dengan demikian hasil tetap tampil setelah rerun Streamlit sampai tombol yang sama ditekan lagi.
+Hasil delapan query disimpan di `st.session_state["query_results"]` dengan kunci `Q1` sampai `Q8`. Hasil query kustom disimpan di `st.session_state["custom_result"]`. Hasil tetap tampil setelah rerun Streamlit sampai tombol yang sama ditekan lagi.
 
 ## Penanganan error
 

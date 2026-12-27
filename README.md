@@ -111,6 +111,8 @@ Hasil aktual: 18 passed. Lihat `docs/catatan_pengujian.md` untuk output lengkap.
 ```text
 submission/
 ├── .gitignore
+├── .streamlit/
+│   └── config.toml
 ├── README.md
 ├── README_VIDEO_LINK.txt
 ├── requirements.txt

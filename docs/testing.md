@@ -18,7 +18,7 @@ Cakupan `tests/test_kb.py`:
 ## Pengujian manual Streamlit
 
 1. Jalankan `streamlit run app_inferensi_kebijakan.py`.
-2. Pastikan status KB: `KB berhasil dimuat dari file eksternal: ...`.
+2. Pastikan status KB: `Status KB: berhasil dimuat dari file eksternal: ...`.
 3. Buka panel Q1 sampai Q8 dan tekan tombol `UJI Q1` sampai `UJI Q8`.
 4. Bandingkan hasil dengan tabel di `docs/catatan_pengujian.md`.
 5. Uji query kustom:

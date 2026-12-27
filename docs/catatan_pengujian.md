@@ -160,8 +160,8 @@ External URL: http://182.10.129.192:8501
 Status KB yang tampil di antarmuka:
 
 ```text
-KB berhasil dimuat dari file eksternal: G:\FOLtubes\submission\prolog_kb.pl
-Pemanggilan: prolog.consult('prolog_kb.pl') - 25 facts, 8 rules (R1-R8), 15 predikat beraritas > 1.
+Status KB: berhasil dimuat dari file eksternal: G:\FOLtubes\submission\prolog_kb.pl
+Pemanggilan: prolog.consult('prolog_kb.pl'). Isi: 25 facts, 8 rules (R1-R8), 15 predikat beraritas > 1.
 ```
 
 Bukti tangkapan layar (file asli di folder `evidence/`):
@@ -188,7 +188,7 @@ Bukti tangkapan layar (file asli di folder `evidence/`):
 
    ```text
    Query: ruas_ditutup(e14)
-   VALID - query terbukti, minimal satu solusi ditemukan.
+   Status: VALID. Query terbukti dan menghasilkan minimal satu solusi.
    Binding variabel:
    (tanpa binding variabel - proposisi terbukti benar)
    ```
@@ -197,14 +197,14 @@ Bukti tangkapan layar (file asli di folder `evidence/`):
 
    ```text
    Query: ruas_ditutup(e12)
-   TIDAK VALID - query valid secara sintaks, tetapi tidak ada solusi yang dapat dibuktikan dari KB.
+   Status: TIDAK VALID. Query valid secara sintaks, tetapi tidak ada solusi yang dapat dibuktikan dari KB.
    ```
 
 3. Query bersintaks salah: input `akses_terhambat(E`
 
    ```text
    Query: akses_terhambat(E
-   ERROR - query gagal dieksekusi.
+   Status: ERROR. Query gagal dieksekusi.
    PrologError: Caused by: 'akses_terhambat(E'. Returned: 'error(syntax_error(operator_expected), string(b'akses_terhambat(E . ', 17))'.
    ```
 
@@ -228,7 +228,7 @@ cd C:\Users\aaiqb
 streamlit run G:/FOLtubes/submission/app_inferensi_kebijakan.py --server.port 8502 --server.headless true
 ```
 
-Hasil aktual di browser: halaman tampil dengan `KB berhasil dimuat dari file eksternal: G:\FOLtubes\submission\prolog_kb.pl`. Pemanggilan `prolog.consult('prolog_kb.pl')` tetap menemukan file karena aplikasi menetapkan `working_directory` SWI-Prolog ke folder file aplikasi sebelum consult.
+Hasil aktual di browser: halaman tampil dengan `Status KB: berhasil dimuat dari file eksternal: G:\FOLtubes\submission\prolog_kb.pl`. Pemanggilan `prolog.consult('prolog_kb.pl')` tetap menemukan file karena aplikasi menetapkan `working_directory` SWI-Prolog ke folder file aplikasi sebelum consult.
 
 ## 8. Keterbatasan dan catatan masalah yang ditemukan
 
