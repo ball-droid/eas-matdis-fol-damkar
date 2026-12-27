@@ -34,6 +34,21 @@ Sistem TIDAK menjalankan algoritma shortest path dan TIDAK membuktikan rute terc
 | R7 | `butuh_rute_dinamis/2` | navigasi statis dan rerouting tidak otomatis |
 | R8 | `prioritas_pembukaan_koridor/1` | akses tertutup dan ruang manuver terbatas |
 
+## Delapan query wajib dan binding aktual
+
+| No. | Query | Status | Binding aktual |
+|---|---|---|---|
+| 1 | `akses_terhambat(E)` | VALID | E = e12; E = e14 |
+| 2 | `ruas_ditutup(E)` | VALID | E = e14 |
+| 3 | `butuh_rute_alternatif(R)` | VALID | R = rute_utama |
+| 4 | `rute_kandidat_alternatif(A)` | VALID | A = rute_selatan |
+| 5 | `akses_tertutup(X, Y)` | VALID | X = relokasi_pasar_johar; Y = jalan_barito |
+| 6 | `respons_terhambat(X, Y)` | VALID | X = armada_damkar; Y = relokasi_pasar_johar |
+| 7 | `butuh_rute_dinamis(X, Y)` | VALID | X = armada_damkar; Y = e14 |
+| 8 | `prioritas_pembukaan_koridor(Y)` | VALID | Y = jalan_barito |
+
+Query kustom yang diuji: `ruas_ditutup(e14).` (VALID, tanpa binding), `ruas_ditutup(e12)` (TIDAK VALID), dan `akses_terhambat(E` (ERROR).
+
 ## Prasyarat
 
 - Windows 10/11 atau Linux.
@@ -123,6 +138,15 @@ submission/
 ├── Presentasi_EAS.pptx      (deliverable akademik, tidak di-commit)
 └── Presentasi_EAS.pdf        (deliverable akademik, tidak di-commit)
 ```
+
+## Data yang masih perlu diisi sebelum pengumpulan
+
+Data berikut belum tersedia dari dokumen sumber dan belum dikarang:
+
+- Nama lengkap dan NIM anggota kelompok selain Muhammad Iqbal (251524057) pada sampul, daftar anggota, dan tabel pembagian tugas laporan.
+- Nama dosen pengampu pada sampul laporan.
+- URL video presentasi pada `README_VIDEO_LINK.txt`.
+- Pembagian tugas nyata setiap anggota (laporan memakai placeholder `[kontribusi]`).
 
 ## Batasan sistem
 
