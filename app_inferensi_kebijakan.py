@@ -354,48 +354,42 @@ def render_kb_status() -> None:
     """Tampilkan status pemuatan Knowledge Base."""
     st.subheader("Status Knowledge Base")
     if st.session_state[STATE_KB_LOADED]:
-        st.success(
-            f"KB berhasil dimuat dari file eksternal: {KB_PATH}"
-        )
-        st.caption(
-            "Pemanggilan: prolog.consult('prolog_kb.pl') - "
-            "25 facts, 8 rules (R1-R8), 15 predikat beraritas > 1."
+        st.markdown(f"Status KB: berhasil dimuat dari file eksternal: {KB_PATH}")
+        st.markdown(
+            "Pemanggilan: prolog.consult('prolog_kb.pl'). "
+            "Isi: 25 facts, 8 rules (R1-R8), 15 predikat beraritas > 1."
         )
     else:
-        st.error(
-            f"KB gagal dimuat dari file eksternal: {KB_PATH}"
-        )
-        st.error(f"Detail error: {st.session_state[STATE_KB_ERROR]}")
+        st.markdown(f"Status KB: gagal dimuat dari file eksternal: {KB_PATH}")
+        st.text(st.session_state[STATE_KB_ERROR])
 
 
 def render_rule_summary() -> None:
     """Tampilkan ringkasan delapan rules yang digunakan KB."""
     st.subheader("Ringkasan Delapan Rules")
     for rule in RULE_SUMMARY:
-        st.markdown(
-            f"**{rule['kode']} - `{rule['nama']}`**: {rule['deskripsi']}"
-        )
-        st.caption(f"FOL: {rule['fol']}")
+        st.markdown(f"{rule['kode']} - {rule['nama']}: {rule['deskripsi']}")
+        st.markdown(f"FOL: {rule['fol']}")
 
 
 def render_result(result: dict[str, Any]) -> None:
     """Tampilkan status, binding variabel, atau pesan error hasil query."""
     status = result["status"]
     if status == "VALID":
-        st.success("VALID - query terbukti, minimal satu solusi ditemukan.")
+        st.markdown("Status: VALID. Query terbukti dan menghasilkan minimal satu solusi.")
         if result["formatted"]:
-            st.markdown("**Binding variabel:**")
+            st.markdown("Binding variabel:")
             for index, line in enumerate(result["formatted"], start=1):
-                st.markdown(f"{index}. `{line}`")
+                st.markdown(f"{index}. {line}")
     elif status == "TIDAK VALID":
-        st.warning(
-            "TIDAK VALID - query valid secara sintaks, tetapi tidak ada "
+        st.markdown(
+            "Status: TIDAK VALID. Query valid secara sintaks, tetapi tidak ada "
             "solusi yang dapat dibuktikan dari KB."
         )
     else:
-        st.error("ERROR - query gagal dieksekusi.")
+        st.markdown("Status: ERROR. Query gagal dieksekusi.")
         if result.get("error"):
-            st.code(result["error"], language="text")
+            st.text(result["error"])
 
 
 def render_query_test_module(prolog: Prolog) -> None:
@@ -403,16 +397,16 @@ def render_query_test_module(prolog: Prolog) -> None:
     st.subheader("Modul Uji Inferensi (8 Query Wajib)")
     for item in QUERY_ITEMS:
         key = item["kode"]
-        with st.expander(f"{item['judul']} - `{item['query']}`", expanded=False):
-            st.markdown(f"**Tujuan:** {item['tujuan']}")
-            st.code(item["query"], language="prolog")
+        with st.expander(f"{item['judul']} - {item['query']}", expanded=False):
+            st.markdown(f"Tujuan: {item['tujuan']}")
+            st.code(item["query"], language=None)
             if st.button(f"UJI {key}", key=f"btn_{key}"):
                 st.session_state[STATE_QUERY_RESULTS][key] = execute_query(
                     prolog, item["query"]
                 )
             # Hasil tetap ditampilkan setelah rerun berkat session_state.
             if key in st.session_state[STATE_QUERY_RESULTS]:
-                st.markdown(f"**Query:** `{item['query']}`")
+                st.markdown(f"Query: {item['query']}")
                 render_result(st.session_state[STATE_QUERY_RESULTS][key])
 
 
@@ -428,7 +422,7 @@ def render_custom_query_module(prolog: Prolog) -> None:
         st.session_state[STATE_CUSTOM_RESULT] = execute_query(prolog, custom_query)
     result = st.session_state[STATE_CUSTOM_RESULT]
     if result is not None:
-        st.markdown(f"**Query:** `{result['query']}`")
+        st.markdown(f"Query: {result['query']}")
         render_result(result)
 
 
@@ -454,11 +448,11 @@ def main() -> None:
         render_custom_query_module(prolog)
     with tab_kb:
         render_rule_summary()
-        st.markdown("**Isi file `prolog_kb.pl`:**")
+        st.markdown("Isi file prolog_kb.pl:")
         try:
-            st.code(KB_PATH.read_text(encoding="utf-8"), language="prolog")
+            st.code(KB_PATH.read_text(encoding="utf-8"), language=None)
         except OSError as exc:
-            st.error(f"Gagal membaca file KB: {exc}")
+            st.markdown(f"Status: ERROR. Gagal membaca file KB: {exc}")
 
 
 if __name__ == "__main__":
