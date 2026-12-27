@@ -1,0 +1,16 @@
+# Daftar library Python untuk Sistem Inferensi Kebijakan FOL
+# (Tugas Besar EAS Matematika Diskrit - Armada Pemadam Kebakaran)
+#
+# Prasyarat sistem (BUKAN paket pip):
+#   - SWI-Prolog >= 10.0.x terpasang dan perintah `swipl` dapat
+#     dipanggil dari PATH (diuji dengan SWI-Prolog 10.0.2 x64).
+#     Unduh: https://www.swi-prolog.org/download/
+#
+# Versi di bawah adalah versi yang benar-benar diuji pada lingkungan
+# pengujian (Windows 11, Python 3.14.6).
+
+pyswip==0.3.3
+streamlit==1.69.0
+
+# Dependensi pengujian
+pytest==9.2.0
