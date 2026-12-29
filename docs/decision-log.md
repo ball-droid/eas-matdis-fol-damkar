@@ -11,3 +11,4 @@
 | 7 | Memakai stateless render untuk hasil query (disimpan di session_state) | Agar hasil tidak hilang setelah rerun dan pengguna dapat membandingkan 8 query |
 | 8 | Tidak memakai library graf atau algoritma shortest path | Fokus tugas adalah FOL/Prolog/PySwip; brief melarang klaim optimasi rute tanpa data dan algoritma pendukung |
 | 9 | Laporan memakai placeholder identitas `[Nama Anggota ...]` | Data identitas tidak tersedia dari sumber; brief melarang mengarang nama/NIM/dosen |
+| 10 | Menyederhanakan `app_inferensi_kebijakan.py` dan `tests/test_kb.py` (tanpa type hint, data tampilan berbentuk tuple, kunci `st.session_state` ditulis langsung) | Agar kode mudah dibaca seperti kode praktikum biasa. Perilaku, nama fungsi, teks antarmuka, dan hasil 18 pengujian tidak berubah |

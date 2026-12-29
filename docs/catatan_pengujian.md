@@ -84,7 +84,7 @@ tests/test_kb.py::test_kb_has_minimum_facts_and_rules PASSED            [ 88%]
 tests/test_kb.py::test_app_consult_kb_literal PASSED                     [ 94%]
 tests/test_kb.py::test_app_execute_query_statuses PASSED                 [100%]
 
-============================= 18 passed in 0.57s ==============================
+============================= 18 passed in 0.52s ==============================
 ```
 
 Pengujian yang tercakup: 8 query wajib, 4 tahap rantai P/Q/R/S, 3 kasus negatif, jumlah minimal facts/rules, pemanggilan `prolog.consult`, dan klasifikasi status `VALID`/`TIDAK VALID`/`ERROR` pada fungsi aplikasi.
@@ -219,7 +219,7 @@ cd C:\Users\aaiqb
 python -m pytest G:/FOLtubes/submission/tests/test_kb.py -q
 ```
 
-Hasil aktual: `18 passed in 0.53s`.
+Hasil aktual: `18 passed in 0.55s`.
 
 Perintah:
 
@@ -232,7 +232,7 @@ Hasil aktual di browser: halaman tampil dengan `Status KB: berhasil dimuat dari 
 
 ## 8. Keterbatasan dan catatan masalah yang ditemukan
 
-1. `os.chdir()` di Python tidak cukup untuk mengubah direktori kerja yang dipakai SWI-Prolog pada Windows. Pengujian pertama dari `C:\Users\aaiqb` gagal dengan pesan `source_sink 'c:/users/aaiqb/prolog_kb.pl' does not exist`. Perbaikan: aplikasi menjalankan `working_directory(_, '<folder aplikasi>')` pada sesi Prolog sebelum `prolog.consult('prolog_kb.pl')`. Setelah perbaikan, pengujian ulang berhasil.
+1. Direktori kerja SWI-Prolog pada Windows tidak mengikuti direktori kerja Python. Pengujian pertama dari `C:\Users\aaiqb` gagal dengan pesan `source_sink 'c:/users/aaiqb/prolog_kb.pl' does not exist` walaupun Python sudah menjalankan `os.chdir()`. Perbaikan: aplikasi menjalankan `working_directory(_, '<folder aplikasi>')` pada sesi Prolog sebelum `prolog.consult('prolog_kb.pl')`. Setelah perbaikan, pengujian ulang berhasil.
 2. SWI-Prolog bukan paket pip sehingga harus dipasang terpisah; `requirements.txt` mencatatnya sebagai prasyarat sistem.
 3. `pyswip` menambahkan tanda titik di akhir query secara internal; aplikasi tetap menormalkan query dengan `strip().rstrip('.')` agar query kustom dengan atau tanpa titik dapat dijalankan.
 4. Predikat yang tidak didefinisikan di KB menghasilkan `PrologError` (status `ERROR`), berbeda dari query valid tanpa solusi (status `TIDAK VALID`).

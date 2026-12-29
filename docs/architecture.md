@@ -21,7 +21,7 @@ tests/test_kb.py                pytest: 18 pengujian
 
 ## Alur pemuatan KB
 
-1. `init_session_state()` memeriksa apakah `STATE_KB_LOADED` sudah ada di `st.session_state`.
+1. `init_session_state()` memeriksa apakah `"kb_loaded"` sudah ada di `st.session_state`.
 2. Jika belum ada, `load_knowledge_base()` membuat satu objek `Prolog()`, menetapkan `working_directory/2` SWI-Prolog ke folder aplikasi, lalu memanggil `prolog.consult('prolog_kb.pl')`.
 3. Objek Prolog disimpan di `st.session_state["prolog"]`. Interaksi berikutnya (klik tombol, input kustom) memakai objek yang sama sehingga KB tidak dimuat ulang.
 4. Jika KB gagal dimuat, aplikasi menampilkan status gagal dan menghentikan pengujian dengan `st.stop()`.
